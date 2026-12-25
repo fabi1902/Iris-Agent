@@ -98,7 +98,7 @@ Want an agent to race through long tasks on its own? Skydive is ahead. Want to l
 
 1. Download this repository (**Code → Download ZIP**) and unpack it, or clone it:
    ```
-   git clone https://github.com/fabi1902/iris-agent.git
+   git clone https://github.com/fabi1902/Iris-Agent.git
    ```
 2. Double-click `install.cmd`. It downloads the libraries and the two models and checks each model file.
 3. Double-click `Iris starten.vbs`.
@@ -110,7 +110,7 @@ A short introduction starts by itself. For more practice, open **Zentrale → Tu
 **Pause** any time with `Ctrl+Alt+I`. This also turns off the camera and the microphone. To uninstall, delete this folder and `%USERPROFILE%\.iris`.
 
 > [!IMPORTANT]
-> Iris is young. It has been built and tested on a single machine (Windows 11, RTX 4060 laptop). If something doesn't work on yours, please [open an issue](https://github.com/fabi1902/iris-agent/issues) with your graphics card and webcam.
+> Iris is young. It has been built and tested on a single machine (Windows 11, RTX 4060 laptop). If something doesn't work on yours, please [open an issue](https://github.com/fabi1902/Iris-Agent/issues) with your graphics card and webcam.
 
 ## Privacy
 
