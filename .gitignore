@@ -10,3 +10,6 @@ Demo/
 node_modules/
 *.exe
 *.log
+
+# Gebautes Setup
+dist/

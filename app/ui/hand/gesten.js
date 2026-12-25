@@ -1,6 +1,6 @@
 // Was die Hände meinen. Reine Rechnung ohne Browser, damit es sich in Node prüfen lässt.
-//   Zeigefinger = Maus (krümmen drückt die Taste, solange er krumm ist)   zwei Finger = scrollen
-//   Daumen und Zeigefinger zusammen drückt auch, egal was die anderen Finger machen
+//   Zeigefinger = Maus   zwei Finger = scrollen
+//   Daumen und Zeigefinger zusammen drückt die Maustaste, solange sie sich berühren, egal was die anderen Finger machen
 //   zwei Finger ein Stück bewegen und halten = rollt langsam von allein, auch seitlich
 //   zwei Finger schnell = scrollt mit Schwung weiter, seitlich = zurück und vor
 //   beide Hände offen: schnell zusammen = Desktop, schnell auseinander = alle Fenster
@@ -23,7 +23,9 @@ export class Hand {
     this.dx = neu ? 0 : (x - this.x) * mm; this.dy = neu ? 0 : (y - this.y) * mm; this.x = x; this.y = y; this.dt = dt;      // Weg seit der letzten Messung in mm
     this.v = Math.hypot(this.dx, this.dy) / dt; this.spur.push([t, this.dx, this.dy]); while (this.spur.length && t - this.spur[0][0] > 0.12) this.spur.shift(); const w = this.schwung(), s = Math.hypot(...w); if (!this.spitze || neu || t - this.spitze.t > 0.2 || s > this.spitze.s) this.spitze = { t, s, w };
     const k = neu ? 1 : 0.7; TIP.forEach(([a, b], f) => { this.streck[f] += k * (smooth(1.0, 1.24, d3(G, a, 0) / (d3(G, b, 0) || 1)) - this.streck[f]); });
-    const kn = d3(G, 4, 8) / (d3(G, 0, 9) || 0.09); this.kneif = neu ? kn : this.kneif + 0.75 * (kn - this.kneif); 
+    const la = d3(G, 0, 9) || 0.09; this.lang = neu ? la : this.lang + 0.15 * (la - this.lang); const kn = d3(G, 4, 8) / this.lang; this.kneif = neu ? kn : this.kneif + 0.75 * (kn - this.kneif);
+    // Wie weit sind Daumen und Zeigefinger offen, wenn sie gerade nicht tippen? Jede Hand ruht anders, und zwischen zwei Tipps gehen sie nur wenig auf.
+    this.weit = neu ? Math.max(0.5, kn) : this.kneif > this.weit ? this.weit + 0.5 * (this.kneif - this.weit) : this.kneif > 0.38 ? this.weit + (this.kneif - this.weit) * (1 - Math.exp(-dt / 0.8)) : this.weit;
     // Handrücken oder Handfläche? Lage von Zeige- und Kleinfingerknöchel zum Handgelenk, je nach rechter oder linker Hand. Über 0 ist es der Rücken.
     const s1 = (h.side === 'Left' ? -1 : 1) * (h.score ?? 1); this.seite = neu ? s1 : this.seite + 0.3 * (s1 - this.seite); const ax = ix(0) - ix(5), ay = iy(5) - iy(0), bx = ix(0) - ix(17), by = iy(17) - iy(0), kz = (Math.sign(this.seite) * (ax * by - ay * bx)) / (Math.hypot(ax, ay) * Math.hypot(bx, by) || 1); this.hinten = neu ? kz : this.hinten + 0.5 * (kz - this.hinten);
     this.wx = 0.5 * cx + (ix(8) + ix(12) + ix(16)) / 6; this.wy = 0.5 * cy + (iy(8) + iy(12) + iy(16)) / 6;      // Lage zum Wischen: die Finger zählen mit, weil die Hand dabei aus dem Gelenk kippt
@@ -74,27 +76,28 @@ export class Gesten {
     const mass = (d, h0, h1, h, z, Z) => { if (!d) return 0; const weg = Math.max(4, ((d > 0 ? h1 - h : h - h0) * 1000) / s), noetig = (d > 0 ? Z - 1 - z : z) / weg, deckel = lerp(1.5, 8, Math.max(eil, 1 - smooth(30, 140, weg))); return d * (noetig > g ? Math.min(noetig, g * deckel) : g); };
     this.zx = clamp(this.zx + mass(H.dx, seite, H.aspect - seite, H.x, this.zx, this.B), 0, this.B - 1); this.zy = clamp(this.zy + mass(H.dy, oben, 1 - unten, H.y, this.zy, this.H), 0, this.H - 1);
   }
-  /** Wie weit ist die „Maustaste“ gedrückt? Zeigefinger krümmen (andere Finger zu) oder Daumen und Zeigefinger zusammen. */
+  /** Wie weit ist die „Maustaste“ gedrückt? 0 = Daumen und Zeigefinger so offen wie zuletzt, 1 = sie berühren sich. */
   #druckwert(H) {
-    const [z, m, r] = H.streck, zu = m < 0.5 && r < 0.55, offen = m > 0.55 && r > 0.45; this.krumm = this.modus === 'zeigen' && zu ? (0.95 - z) / 0.6 : 0;
-    this.kneif = this.modus === 'zeigen' || offen || this.gedrueckt ? (0.7 - H.kneif) / 0.36 : 0; return clamp(Math.max(this.krumm, this.kneif), 0, 1);
+    const offen = H.streck[1] > 0.55 && H.streck[2] > 0.45, w = clamp(H.weit, 0.42, 0.75); this.zuBei = clamp(0.52 * w, 0.27, 0.36);
+    return this.modus === 'zeigen' || offen || this.gedrueckt ? clamp((w - H.kneif) / (w - this.zuBei), 0, 1) : 0;
   }
   /** Drücken, Halten, Loslassen. Liefert true, solange der Finger das Sagen hat. */
   #taste(H, f, t) {
     this.druck = this.#druckwert(H);
     if (this.gedrueckt) {
-      const los = this.art === 'kneif' ? this.kneif < 0.3 : this.druck < 0.42 || f === 'offen';
-      if (los) { this.gedrueckt = false; this.frei = { t }; this.melde('auf', {}); }
+      // Losgelassen ist, was sich vom engsten Punkt wieder entfernt. Einmal deutlich oder zweimal knapp, damit beim Ziehen nichts herunterfällt.
+      this.eng = H.kneif < this.eng ? H.kneif : this.eng + (H.kneif - this.eng) * (1 - Math.exp(-H.dt / 1.2)); const auf = H.kneif - Math.max(this.eng, 0.12), zieht = t - this.klickT > 0.5; this.losN = auf > (zieht ? 0.15 : 0.11) && H.kneif > (zieht ? 0.36 : 0.29) ? (this.losN ?? 0) + 1 : 0;
+      if (this.losN >= 2 || (this.losN && auf > (zieht ? 0.28 : 0.2))) { this.gedrueckt = false; this.frei = { t }; this.melde('auf', {}); }
       else if (this.halt) { this.halt.x += H.dx; this.halt.y += H.dy; if (Math.hypot(this.halt.x, this.halt.y) > 9) this.halt = null; }      // kleine Bewegung beim Drücken ist kein Ziehen
       else this.#bewege(H, t); this.unklar = 0; return true;
     }
-    this.druckN = this.druck > 0.88 && !H.haengt && H.v < 520 && t - (this.frei?.t ?? -9) > 0.06 ? (this.druckN ?? 0) + 1 : 0;
+    this.druckN = this.druck >= 1 && !H.haengt && H.v < 520 && t - (this.frei?.t ?? -9) > 0.06 ? (this.druckN ?? 0) + 1 : 0;
     if (this.druckN >= (this.modus === 'offen' ? 2 : 1)) {
       // Der Finger bewegt sich schon, bevor der Druck zählt: Ziel ist, wo der Zeiger kurz vorher stand
       let p = this.verlauf.findLast((q) => t - q[0] > 0.12) ?? [0, this.zx, this.zy]; if (t - this.klickT < 0.55 && Math.hypot(p[1] - this.klickX, p[2] - this.klickY) < 0.04 * this.H) p = [0, this.klickX, this.klickY];
-      this.zx = this.x = this.klickX = p[1]; this.zy = this.y = this.klickY = p[2]; this.klickT = t; this.gedrueckt = true; this.druckN = 0; this.art = this.krumm > 0.88 ? 'krumm' : 'kneif'; this.halt = { x: 0, y: 0 }; this.unklar = 0; const q = this.melde('ab', { x: Math.round(this.x), y: Math.round(this.y) }); if (q?.x !== undefined) { this.zx = this.x = this.klickX = q.x; this.zy = this.y = this.klickY = q.y; } return true;      // die Anzeige darf auf den nächsten Knopf einrasten
+      this.zx = this.x = this.klickX = p[1]; this.zy = this.y = this.klickY = p[2]; this.klickT = t; this.gedrueckt = true; this.druckN = 0; this.eng = H.kneif; this.losN = 0; this.halt = { x: 0, y: 0 }; this.unklar = 0; const q = this.melde('ab', { x: Math.round(this.x), y: Math.round(this.y) }); if (q?.x !== undefined) { this.zx = this.x = this.klickX = q.x; this.zy = this.y = this.klickY = q.y; } return true;      // die Anzeige darf auf den nächsten Knopf einrasten
     }
-    if (this.kneif > 0.4) this.unklar = 0; return this.druck > 0.5 || (this.frei && t - this.frei.t < 0.12);                   // während der Finger sich bewegt, steht der Zeiger still
+    if (this.druck > 0.3) this.unklar = 0; return this.druck > 0.5 || (this.frei && t - this.frei.t < 0.12);                   // während die Finger zusammengehen, steht der Zeiger still
   }
   zeigenSchritt(H, f, t) {
     if (this.#taste(H, f, t)) { if (!this.gedrueckt && this.druck < 0.88) this.#wechsel(H, f, ['offen', 'zwei'], 0.12); return; }

@@ -18,5 +18,5 @@ export const ZEIG = (o = {}) => ({ beug: [[o.b ?? .5, .15], CURL, CURL, CURL], p
 const ALLE = (b, o) => ({ beug: b, pos: [.05, -.05, .42], ...o }), GERADE = [.1, .1];
 export const OFFEN = (o) => ALLE([GERADE, GERADE, GERADE, GERADE], o), FAUST = (o) => ALLE([CURL, CURL, CURL, CURL], o), ZWEI = (o) => ({ ...ALLE([GERADE, GERADE, CURL, CURL], o), spreiz: .3 });
 export const haltung = (q) => hand(q);
-/** Fingerbeugung während eines Tipps der Dauer d */
-export const tippHub = (t, d) => { const k = t < 0 || t > d ? 0 : Math.sin((Math.PI * t) / d) ** 2; return { beug: [[.5 + .75 * k, .15 + .5 * k], CURL, CURL, CURL] }; };
+/** Daumen und Zeigefinger tippen zusammen, Dauer d */
+export const tippHub = (t, d) => { const k = t < 0 || t > d ? 0 : Math.sin((Math.PI * t) / d) ** 2; return { beug: [[.4 + .55 * k, .15 + .7 * k], CURL, CURL, CURL], kneif: .75 * k }; };

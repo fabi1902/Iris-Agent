@@ -1,6 +1,7 @@
-export default async ({ w, js, sag, bild }) => {
+export default async ({ w, js, sag, bild: foto }) => {
+  const bild = (n) => Promise.race([foto(n).catch(() => {}), w(3)]);      // unsichtbare Fenster liefern nicht immer ein Bild
   for (let i = 0; i < 30 && !(await js('!!window.__ui?.ohr.bereit && !!__ui.cam')); i++) await w(1); sag('bereit'); sag('GPU', JSON.stringify(await js(`navigator.gpu.requestAdapter().then(a=>[a.info.vendor,a.info.architecture,a.info.description])`)));
-  sag('Whisper ms', JSON.stringify(await js(`(async()=>{const r=[];for(const s of [1,3,6]){await __ui.ohr.hoere(Float32Array.from({length:16000*s},()=>Math.random()*.02));r.push(Math.round(__ui.ohr.ms))}return r})()`)));
+  sag('Whisper ms', JSON.stringify(await js(`(async()=>{__ui.ohr.aus=true;const r=[];for(const s of [1,3,6]){await __ui.ohr.hoere(Float32Array.from({length:16000*s},()=>Math.random()*.02));r.push(Math.round(__ui.ohr.ms))}__ui.ohr.aus=false;return r})()`)));
   await w(1); await bild('i1'); const k = (q) => js(`document.querySelector('${q}').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))`);
   await k('[data-weiter]'); await w(.5); await bild('i2'); for (let i = 0; i < 3; i++) { await k('.ziel'); await w(.4); } sag('Klickübung', await js('__ui.intro.geschafft')); await k('[data-weiter]'); await w(.3); await bild('i3');
   sag('Greifübung', await js(`(async()=>{const d=devicePixelRatio,m=(q)=>{const r=document.querySelector(q).getBoundingClientRect();return{x:(r.x+r.width/2)*d,y:(r.y+r.height/2)*d}},a=m('.fenster'),b=m('.platz');__ui.hand('greif',a);__ui.hand('zieh',{...b,faktor:1});__ui.hand('los',{...b,wurf:null});return __ui.intro.geschafft})()`));

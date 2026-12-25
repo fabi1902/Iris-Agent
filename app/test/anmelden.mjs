@@ -1,0 +1,5 @@
+// Geht das Anmeldefenster von Claude wirklich auf? Mit einem harmlosen Stellvertreter statt Claude. node app/test/anmelden.mjs
+import { mkdtempSync, mkdirSync, existsSync, readFileSync, rmSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { anmeldeFenster } from '../kopf/claude.js'; import { stellvertreter } from './stellvertreter.mjs';
+const D = mkdtempSync(join(tmpdir(), 'iris-')), O = join(D, 'Ordner mit Leer & Zeichen'), w = (s) => new Promise((r) => setTimeout(r, s * 1000)); mkdirSync(O); const { exe, marke } = stellvertreter(O);
+for (const titel of ['Claude-Anmeldung', 'Claude sign-in', 'Sign in to Claude']) { rmSync(marke, { force: true }); anmeldeFenster(exe, titel); for (let i = 0; i < 50 && !existsSync(marke); i++) await w(.1); await w(.2); const s = existsSync(marke) ? readFileSync(marke, 'utf8').trim() : 'nichts gestartet', ok = s === 'auth login'; console.log(ok ? 'ok    ' : 'FEHLER', titel, '→', s); if (!ok) process.exitCode = 1; }
+await w(.3); rmSync(D, { recursive: true, force: true });

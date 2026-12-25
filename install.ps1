@@ -46,4 +46,4 @@ foreach ($f in $files) {
   if ((Get-FileHash $part -Algorithm SHA256).Hash -ne $f[2]) { Remove-Item $part -Force; Stop-Install "$name arrived damaged. Please run this again." }
   Move-Item $part $path -Force
 }
-Write-Host "`nDone. Start Iris with a double-click on 'Iris starten.vbs'." -ForegroundColor Green
+Write-Host "`nDone. Start Iris with a double-click on 'Start Iris.vbs'." -ForegroundColor Green

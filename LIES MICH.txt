@@ -1,16 +1,19 @@
 IRIS: Windows mit Händen und Stimme bedienen
 
-Einmalig:  Doppelklick auf "install.cmd" (nur auf einem neuen Computer nötig)
-Starten:   Doppelklick auf "Iris starten"
+Einmalig:  "Iris-Setup.exe" öffnen und auf "Installieren" klicken. Danach steht Iris im Startmenü.
+Entfernen: Windows-Einstellungen, Apps, Iris Agent
+Aus diesem Ordner: Doppelklick auf "install.cmd" (braucht Node.js, nur auf einem neuen Computer nötig)
+Starten:   Doppelklick auf "Iris starten" ("Start Iris" ist dasselbe)
 Tutorial:  Zentrale öffnen, Seite "Tutorial": sieben kurze Übungen für Hände und Stimme
-Menü:      Mit Maus oder Hand oben an das Auge gehen: Pause, Zentrale, Hände, Claude, Stimme, Modell, Beenden
+Menü:      Mit Maus oder Hand oben an das Auge gehen: Pause, Zentrale, Hände, Claude, Stimme, Modell, Sprache, Beenden
 Stimme:    Antworten werden immer oben eingeblendet. Vorlesen an oder aus: Menü, "Iris, sprich mit mir", "Iris, sei still"
+Sprache:   Deutsch oder Englisch. Menü am Auge, Zentrale unten links, oder "Iris, sprich Englisch" und "Iris, speak German"
 Modell:    Sonnet oder Haiku. Menü, oder "Iris, nimm Haiku", "Iris, nimm Sonnet"
 Hände:     Kamera und Gesten aus, Stimme bleibt an. Menü, oder "Iris, Hände aus", "Iris, Hände an"
 Pause:     auch mit Strg+Alt+I (Kamera und Mikrofon gehen aus)
 Beenden:   auch mit "Iris, schalt dich aus"
 
-Zeigefinger           Maus. Finger krümmen oder Daumen und Zeigefinger zusammen = Klick, halten = Ziehen
+Zeigefinger           Maus. Daumen und Zeigefinger zusammentippen = Klick, zusammenhalten = Ziehen
 Zwei Finger           Scrollen. Schnell ziehen = läuft von allein weiter, Zeigefinger zeigen = anhalten
 Zwei Finger halten    Ein kleines Stück bewegen und halten = scrollt langsam von allein, auch seitlich. Zurück = anhalten
 Orange umrandet       Hier landet der Klick, auch wenn du knapp daneben zeigst

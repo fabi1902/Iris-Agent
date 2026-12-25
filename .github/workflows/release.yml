@@ -1,0 +1,42 @@
+# Builds Iris-Setup.exe from the tagged source and attaches it to a release: git tag v2.0.0 && git push origin v2.0.0
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  setup:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tag and app version must match
+        shell: pwsh
+        run: |
+          $v = (Get-Content app/package.json -Raw | ConvertFrom-Json).version
+          if ("v$v" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match version $v" }
+      - name: Quick tests
+        shell: pwsh
+        run: |
+          foreach ($t in 'gesten', 'befehle', 'befehle-en') { node "app/test/$t.mjs"; if ($LASTEXITCODE) { throw "$t failed" } }
+      - name: Libraries and models
+        shell: powershell
+        run: .\install.ps1
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          node setup/bauen.mjs
+          if ($LASTEXITCODE) { throw 'Build failed' }
+      - name: Publish the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $sum = (Get-FileHash dist/Iris-Setup.exe -Algorithm SHA256).Hash.ToLower()
+          (Get-Content "docs/releases/$env:GITHUB_REF_NAME.md" -Raw) + "`n`nSHA-256 of ``Iris-Setup.exe``: ``$sum```n" | Set-Content notes.md -Encoding utf8
+          gh release create $env:GITHUB_REF_NAME dist/Iris-Setup.exe --verify-tag --title "Iris Agent $env:GITHUB_REF_NAME" --notes-file notes.md
+          if ($LASTEXITCODE) { throw 'Release failed' }

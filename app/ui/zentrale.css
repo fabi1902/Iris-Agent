@@ -22,3 +22,4 @@ dl { display: grid; grid-template-columns: minmax(210px, 2fr) 3fr; } dt, dd { pa
 .probe .platz { position: absolute; right: 7%; top: 12%; width: 34%; height: 38%; border: 2px dashed var(--eis); border-radius: 14px; } .probe .stein { position: absolute; left: 8%; top: 56%; width: 26%; height: 28%; display: grid; place-items: center; border-radius: 12px; background: var(--glut); color: #1b0d05; font-weight: 600; cursor: grab; }
 #lektion .reihe { justify-content: space-between; } #lektion .tipp { color: var(--matt); margin-top: 18px; }
 @media (max-width: 860px) { .paar { grid-template-columns: 1fr; } }
+nav #sprachen { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--linie); border-radius: 14px; margin-top: 8px; } nav #sprachen button { min-height: 44px; padding: 8px; text-align: center; font-size: 16px; } nav #sprachen [aria-pressed=true] { background: #26314f; color: var(--hell); }

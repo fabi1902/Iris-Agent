@@ -1,0 +1,3 @@
+// Baut eine winzige claude.exe, die nur ihre Argumente in marke.txt neben sich schreibt
+import { execFileSync } from 'node:child_process'; import { writeFileSync } from 'node:fs'; import { join } from 'node:path';
+export function stellvertreter(ordner) { const q = join(ordner, 's.cs'), z = join(ordner, 'claude.exe'); writeFileSync(q, 'class S { static void Main(string[] a) { System.IO.File.WriteAllText(System.IO.Path.Combine(System.AppDomain.CurrentDomain.BaseDirectory, "marke.txt"), string.Join(" ", a)); } }'); execFileSync(join(process.env.WINDIR, 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'), ['/nologo', '/out:' + z, q], { windowsHide: true }); return { exe: z, marke: join(ordner, 'marke.txt') }; }

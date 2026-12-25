@@ -1,9 +1,9 @@
 // Mikrofon, Sprechpausen und Weckwort. Vor „Iris“ wird nur der Anfang eines Satzes geprüft und sofort wieder vergessen.
-import { wecke, abbruch, shortcutName, STOPP, JA, NEIN, FERTIG, norm, verstehe } from '/kopf/befehle.js';
+import { wecke, abbruch, shortcutName, STOPP, JA, NEIN, FERTIG, norm, verstehe } from '/kopf/befehle.js'; import { sprache, en } from '/kopf/sprache.js';
 const SR = 16000, BLOCK = 512, S = BLOCK / SR;
 const WORKLET = `registerProcessor('mikro', class extends AudioWorkletProcessor { constructor() { super(); this.b = new Float32Array(${BLOCK}); this.n = 0; } process(i) { const c = i[0][0]; if (c) for (const v of c) { this.b[this.n++] = v; if (this.n === ${BLOCK}) { this.port.postMessage(this.b.slice()); this.n = 0; } } return true; } })`;
-const ABSPANN = /untertitel|amara\.org|copyright|\bzdf\b|\bswr\b|\bwdr\b|danke fürs zuschauen|vielen dank fürs/i;
-const UNFUG = /untertitel|amara\.org|copyright|\bzdf\b|\bswr\b|\bwdr\b|bis zum nächsten mal|danke fürs zuschauen|vielen dank fürs|^\W*(vielen dank|danke|tschüss|musik|applaus|so|ja|hm+|äh+|you|thank you)?\W*$/i;
+const ABSPANN = /thanks for watching|please subscribe|subtitles by|untertitel|amara\.org|copyright|\bzdf\b|\bswr\b|\bwdr\b|danke fürs zuschauen|vielen dank fürs/i;
+const UNFUG = /thanks for watching|thank you for watching|please subscribe|subtitles by|see you (?:in the )?next|untertitel|amara\.org|copyright|\bzdf\b|\bswr\b|\bwdr\b|bis zum nächsten mal|danke fürs zuschauen|vielen dank fürs|^\W*(vielen dank|danke|tschüss|musik|applaus|so|ja|hm+|äh+|you|bye|bye bye|uh+|um+|oh|music|applause|thanks|thank you|thank you very much)?\W*$/i;
 
 /** melde(art, daten): 'live' {text} · 'satz' {text, geweckt} · 'wach' · 'stopp' · 'antwort' {ja} · 'diktat' {text} · 'diktatende' · 'pegel' {p} */
 export class Ohr {
@@ -13,7 +13,7 @@ export class Ohr {
     this.strom = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); this.name = this.strom.getAudioTracks()[0].label; const c = (this.ctx = new AudioContext({ sampleRate: SR, sinkId: { type: 'none' } }));
     await c.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET], { type: 'text/javascript' }))); const n = new AudioWorkletNode(c, 'mikro'); n.port.onmessage = (e) => this.block(e.data); const z = c.createGain(); z.gain.value = 0; c.createMediaStreamSource(this.strom).connect(n).connect(z).connect(c.destination);
   }
-  hoere(audio) { return new Promise((r) => { const id = ++this.nr; this.offen.set(id, r); this.w.postMessage({ t: 'hoere', id, audio }, [audio.buffer]); }); }
+  hoere(audio) { return new Promise((r) => { const id = ++this.nr; this.offen.set(id, r); this.w.postMessage({ t: 'hoere', id, audio, sprache: sprache() }, [audio.buffer]); }); }
   wecken(sek = 12) { this.gerufen = true; this.wachBis = performance.now() + sek * 1000; }
   /** Gehört der Satz zu „Iris“? Auch dann, wenn er schon begann, während das Wort noch erkannt wurde. */
   #meins(s) { return s.geweckt || s.wach || (this.wach && s.start >= (this.rufEnde ?? 0)); }
@@ -36,7 +36,7 @@ export class Ohr {
     s.laeuft = true; s.letzte = dauer; const t = await this.hoere(this.#audio(s)); s.laeuft = false; if (this.seg !== s) return; const { geweckt, rest: rein } = wecke(t); s.geweckt ||= geweckt;
     if (this.#weg(s, t)) return;
     s.fertigSatz = t === s.text && !!verstehe(rein, this.apps); s.text = t; if (s.beiSprache && !s.geweckt) return;
-    if (this.#meins(s)) { if (!UNFUG.test(t) && (!this.dauer || s.geweckt)) this.melde('live', { text: rein || 'Ja?' }); } else if (!s.zeigt && dauer > 2.4) { if (!UNFUG.test(t)) { this.zuletzt = t; this.melde('gehoert', { text: t, geweckt: false }); } s.egal = true; s.b = []; }                // kein „Iris“ am Anfang: nicht für uns
+    if (this.#meins(s)) { if (!UNFUG.test(t) && (!this.dauer || s.geweckt)) this.melde('live', { text: rein || (en() ? 'Yes?' : 'Ja?') }); } else if (!s.zeigt && dauer > 2.4) { if (!UNFUG.test(t)) { this.zuletzt = t; this.melde('gehoert', { text: t, geweckt: false }); } s.egal = true; s.b = []; }                // kein „Iris“ am Anfang: nicht für uns
   }
   /** „Abbrechen“ verwirft die Eingabe sofort, ohne auf das Satzende zu warten */
   #weg(s, t) { const meins = this.#meins(s) || s.zeigt; if (!(STOPP.test(t) || (meins && abbruch(t, this.diktat)))) return false; s.gestoppt = true; if (this.seg === s) this.seg = null; this.wachBis = 0; this.fragt = this.gerufen = false; this.melde('stopp', { text: this.feld || this.diktat || meins ? 'Verworfen' : '' }); return true; }

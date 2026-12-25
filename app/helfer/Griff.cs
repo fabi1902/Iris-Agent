@@ -142,7 +142,7 @@ static class Griff {
 
   // ---- Fenster ----
   /// Eigenes Fenster, das nicht angefasst werden soll. Die Zentrale ist ein normales Fenster und zählt nicht dazu.
-  static bool Eigen(IntPtr h) { return W.Pid(h) == mich && W.Text(h) != "Iris Zentrale"; }
+  static bool Eigen(IntPtr h) { return W.Pid(h) == mich && W.Text(h) != "Iris Zentrale" && W.Text(h) != "Iris Hub"; }
   static IntPtr Wurzel(int x, int y) { var h = W.WindowFromPoint(new W.PT(x, y)); return h == IntPtr.Zero ? h : W.GetAncestor(h, 2); }
   static bool Echt(IntPtr h) {
     if (h == IntPtr.Zero || !W.IsWindow(h) || !W.IsWindowVisible(h) || Eigen(h) || (nur != 0 && W.Pid(h) != nur)) return false; long ex = W.GetWindowLongPtr(h, -20).ToInt64(); if ((ex & 0x80) != 0 || (ex & 0x8000000) != 0) return false;

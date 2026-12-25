@@ -23,17 +23,15 @@ Voice agents are good at *what* and bad at *where*. "Make that bigger" means not
 - **Works in the programs you already use.** Iris moves the real mouse pointer, real windows and real browser tabs.
 - **Hand tracking and speech recognition run on your PC.** Camera and microphone data never leave it.
 - **An agent when you want one.** Fixed commands work offline, without any AI service. Everything else goes to Claude, through the Claude Code login you already have. No API key.
-
-> [!NOTE]
-> Iris currently speaks and understands **German only**, and its interface is German too. The examples below are translated.
+- **English and German.** English is the default. Switch any time in the menu at the eye, or say "Iris, speak German".
 
 ## Hands
 
 <table>
   <tr>
-    <td width="33%" valign="top"><img src="app/ui/bilder/klicken.svg" alt="A finger points at a button and bends to click"><br><b>Point and click</b><br>Your index finger is the mouse. Bend it to click.</td>
+    <td width="33%" valign="top"><img src="app/ui/bilder/klicken.svg" alt="A hand points at a button and taps thumb and index finger together to click"><br><b>Point and click</b><br>Your index finger is the mouse. Tap it with your thumb to click.</td>
     <td width="33%" valign="top"><img src="app/ui/bilder/scrollen.svg" alt="Two fingers pull a page upwards"><br><b>Scroll</b><br>Two fingers, with momentum. Move them a little and hold to keep scrolling slowly.</td>
-    <td width="33%" valign="top"><img src="app/ui/bilder/ziehen.svg" alt="A bent finger drags a block into a frame"><br><b>Drag</b><br>Keep the finger bent and move. Selects text, moves files.</td>
+    <td width="33%" valign="top"><img src="app/ui/bilder/ziehen.svg" alt="Thumb and index finger held together drag a block into a frame"><br><b>Drag</b><br>Keep thumb and finger together and move. Selects text, moves files.</td>
   </tr>
   <tr>
     <td valign="top"><img src="app/ui/bilder/greifen.svg" alt="An open hand closes to a fist and moves a window"><br><b>Grab windows</b><br>Open hand, then a fist. Throw a window to the side to snap it.</td>
@@ -57,11 +55,12 @@ Say "Iris" and what you want, in one go.
 | *Click into a text field and just talk* | Types what you say. "Send" sends it |
 | "Iris, remember that I listen to music on Spotify" | Keeps a note you can read, edit and delete |
 | "Iris, when I say *closing time*, minimise everything and open Spotify" | Creates your own shortcut |
+| "Iris, speak German" | Switches the language. "Iris, sprich Englisch" brings you back |
 | "Stop" | Stops everything, no "Iris" needed |
 
 For anything that isn't a fixed command, Claude plans the steps and Iris carries them out on screen. Switch between Claude Sonnet and Claude Haiku in the menu at the eye.
 
-<p align="center"><img src="docs/menu.png" alt="The Iris menu below the eye, with switches for hands, Claude and voice" width="640"></p>
+<p align="center"><img src="docs/menu.png" alt="The Iris menu below the eye, with switches for hands, Claude, voice and language" width="640"></p>
 
 ## Iris and OpenAI Skydive
 
@@ -90,24 +89,24 @@ Want an agent to race through long tasks on its own? Skydive is ahead. Want to l
 - Windows 11, 64-bit
 - A webcam and a microphone
 - A graphics card with WebGPU support for the speech model
-- [Node.js](https://nodejs.org) 22 or newer
-- About 2 GB of disk space
+- About 1.2 GB of disk space
 - Optional: [Claude Code](https://claude.com/claude-code), logged in, for free-form requests
 
 **Install**
 
-1. Download this repository (**Code → Download ZIP**) and unpack it, or clone it:
-   ```
-   git clone https://github.com/fabi1902/Iris-Agent.git
-   ```
-2. Double-click `install.cmd`. It downloads the libraries and the two models and checks each model file.
-3. Double-click `Iris starten.vbs`.
+1. Download **[Iris-Setup.exe](https://github.com/fabi1902/Iris-Agent/releases/latest/download/Iris-Setup.exe)** and open it.
+2. Click **Install**, then **Start Iris**.
 
-A short introduction starts by itself. For more practice, open **Zentrale → Tutorial**: seven small exercises that notice when you've got it.
+That's all. No administrator rights, no Node.js. Setup downloads about 0.9 GB from GitHub, Google and Hugging Face, checks every file and continues where it left off if your connection drops.
 
-<p align="center"><img src="docs/tutorial.png" alt="The tutorial in the Iris control window, showing the back-of-hand swipe" width="760"></p>
+> [!NOTE]
+> The setup file isn't code-signed yet, so Windows may show a blue "Windows protected your PC" box. **More info → Run anyway** continues. If you'd rather not, [run Iris from source](#run-from-source).
 
-**Pause** any time with `Ctrl+Alt+I`. This also turns off the camera and the microphone. To uninstall, delete this folder and `%USERPROFILE%\.iris`.
+A short introduction starts by itself. For more practice, open **Hub → Tutorial**: seven small exercises that notice when you've got it.
+
+<p align="center"><img src="docs/tutorial.png" alt="The tutorial in the Iris hub, showing the back-of-hand swipe" width="760"></p>
+
+**Pause** any time with `Ctrl+Alt+I`. This also turns off the camera and the microphone. To uninstall, open **Windows Settings → Apps → Iris Agent**. Your notes and shortcuts stay unless you tick the box.
 
 > [!IMPORTANT]
 > Iris is young. It has been built and tested on a single machine (Windows 11, RTX 4060 laptop). If something doesn't work on yours, please [open an issue](https://github.com/fabi1902/Iris-Agent/issues) with your graphics card and webcam.
@@ -141,15 +140,22 @@ microphone ──► Whisper on your GPU ──► commands ──┤
 
 | Folder | What's inside |
 |---|---|
-| `app/ui` | Overlay, eye, gestures, speech, control window |
-| `app/kopf` | Commands, Claude, notes, shortcuts |
+| `app/ui` | Overlay, eye, gestures, speech, hub |
+| `app/kopf` | Commands, languages, Claude, notes, shortcuts |
 | `app/helfer` | The Windows helper |
 | `app/test` | Tests, including a simulated hand |
+| `setup` | The one-file installer |
 
-Run the quick tests with `node app/test/gesten.mjs` and `node app/test/befehle.mjs`.
+### Run from source
+
+You need [Node.js](https://nodejs.org) 22 or newer. Clone this repository, double-click `install.cmd`, then `Start Iris.vbs`. To build the installer yourself, run `node setup/bauen.mjs`. It uses only tools that ship with Windows.
+
+Run the quick tests with `node app/test/gesten.mjs`, `node app/test/befehle.mjs` (German) and `node app/test/befehle-en.mjs` (English).
+
+To add a language, start with `app/kopf/sprache.js` (all texts) and `app/kopf/befehle-en.js` (what people say).
 
 ## Join in
 
-The most useful contributions right now: **English and other languages**, reports from other webcams and graphics cards, and new gestures.
+The most useful contributions right now: **more languages**, reports from other webcams and graphics cards, and new gestures.
 
 If you'd like to steer your PC like this, a ⭐ helps others find Iris.
