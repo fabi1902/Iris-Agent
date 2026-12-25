@@ -1,0 +1,10 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Iris Zentrale</title><link rel="stylesheet" href="zentrale.css"></head><body>
+<nav aria-label="Bereiche"><button data-seite="tutorial">Tutorial</button><button data-seite="shortcuts">Shortcuts</button><button data-seite="notizen">Notizen</button><button data-seite="befehle">Befehle und Gesten</button><button data-tu="uebung" class="unten">Einführung starten</button></nav>
+<main>
+<section id="tutorial"><h1>Tutorial</h1><p>Sieben kurze Übungen. Mach einfach nach, was die Hand im Bild macht.</p><ol id="schritte"></ol><div id="lektion"></div></section>
+<section id="shortcuts"><h1>Shortcuts</h1><p>Sag „Iris“ und den Namen. Dann macht Iris, was du hier in deinen Worten aufgeschrieben hast.</p>
+<form id="sform"><label>Wenn ich sage<input name="name" maxlength="60" placeholder="Feierabend" autocomplete="off"></label><label>dann soll Iris<textarea name="text" rows="3" maxlength="1500" placeholder="Alle Fenster minimieren, Spotify öffnen und meine Chill-Playlist starten."></textarea></label><div class="reihe"><button>Shortcut anlegen</button><button type="button" class="leise" data-tu="abbrechen" hidden>Verwerfen</button><output></output></div></form><ul></ul></section>
+<section id="notizen"><h1>Notizen</h1><p>Das hat Iris über dich und deinen Computer gelernt. Sie liest es vor jedem freien Wunsch und ergänzt es selbst.</p>
+<form id="nform"><label>Neue Notiz<input name="text" maxlength="220" placeholder="Musik höre ich immer mit Spotify." autocomplete="off"></label><div class="reihe"><button>Notiz anlegen</button><button type="button" class="leise" data-tu="abbrechen" hidden>Verwerfen</button><output></output></div></form><ul></ul></section>
+<section id="befehle"><h1>Befehle und Gesten</h1><div id="hilfe"></div><h2>Wischen mit dem Handrücken klappt nicht?</h2><p>Mach es Iris eine halbe Minute lang vor. Gespeichert werden nur die Punkte deiner Hand, kein Bild.</p><div class="reihe"><button type="button" data-tu="vormachen">Wischen vormachen</button></div></section>
+</main><script type="module" src="zentrale.js"></script></body></html>

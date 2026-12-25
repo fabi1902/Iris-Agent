@@ -1,0 +1,8 @@
+// Handrücken-Wischen durch die ganze Oberfläche, dazu die Aufnahme zum Vormachen (mit künstlichen Händen).
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'; import { join } from 'node:path'; import { hand, messen, OFFEN } from './hand-modell.mjs';
+export default async ({ w, js, sag, bild }) => {
+  const T = JSON.parse(process.env.IRIS_TEST), I = globalThis.__iris, tasten = [], alt = I.griff.senden; I.griff.senden = (t, o) => { if (t === 'taste') tasten.push(o.k); return alt(t, o); }; for (let i = 0; i < 30 && !(await js('!!window.__ui?.cam && !!__ui.g')); i++) await w(.5);
+  const strom = (s) => { const L = []; for (let t = 0; t < 1.8; t += 1 / 30) { const u = Math.min(1, Math.max(0, (t - .8) / .25)), h = messen(hand(OFFEN({ dreh: Math.PI, roll: .3, pos: [s * (-.08 + .17 * u), -.05, .5] }))); L.push([[...h.lm], [...h.world], h.side]); } return L; };
+  for (const s of [1, -1]) { await js(`(async()=>{for(const [lm,world,side] of ${JSON.stringify(strom(s))}){__ui.g.messung(0,{lm,world,side,score:.95},16/9,performance.now()/1000);await new Promise(r=>setTimeout(r,33))}})()`); sag(s > 0 ? 'rechts' : 'links', 'Tasten', tasten.join(' '), '| Anzeige', await js("document.querySelector('#pfeil').textContent")); if (s > 0) await bild('tab'); await w(1.6); }
+  await js("__ui.vormachen();0"); await w(5); sag('Ansage', await js("document.querySelector('#satz').textContent"), 'gesperrt', await js('__ui.g.gesperrt')); await w(36); const d = readdirSync(T.daten).filter((x) => x.startsWith('wischen')); sag('Aufnahme', d.join(), d[0] ? JSON.parse(readFileSync(join(T.daten, d[0]), 'utf8')).map((x) => x[0] + ':' + x[1].length).join() : '', 'gesperrt', await js('__ui.g.gesperrt'));
+};

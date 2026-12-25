@@ -1,0 +1,9 @@
+// Zwei ruhende Hände liegen im Bild, dann hebt sich eine dritte: Wird sie gefunden?
+import { readFileSync } from 'node:fs'; import { join } from 'node:path';
+export default async ({ w, js, sag }) => {
+  for (let i = 0; i < 30 && !(await js('!!window.__ui?.cam')); i++) await w(.5); await js('__ui.cam.pause=true'); const foto = 'data:image/jpeg;base64,' + readFileSync(join(process.env.AUS, 'frau.jpg')).toString('base64');
+  sag('ruhende Hände 2, dritte kommt dazu: ms bis gefunden', JSON.stringify(await js(`(async()=>{const {HandPilot}=await import('/hand/pilot.js');const img=new Image();img.src=${JSON.stringify(foto)};await img.decode();const W=1920,H=1080,c=new OffscreenCanvas(W,H),g=c.getContext('2d'),slp=s=>new Promise(r=>setTimeout(r,s*1000));
+   const mk=()=>new Promise(r=>{const w=new Worker('/hand/worker.js',{type:'module'});w.onmessage=()=>r(w);w.postMessage({type:'init'})});const ws=await Promise.all([mk(),mk(),mk()]);let hit=[];const p=new HandPilot(ws.slice(0,2),(i,h,t)=>{if(h)hit.push([h.lm[27]*W,h.lm[28]*H])},ws[2]);p.sparsam=120;
+   const mal=(da,k)=>{g.fillStyle='#4a4540';g.fillRect(0,0,W,H);const H1=(x,y,s,r)=>{g.save();g.translate(x,y);g.rotate(r);g.drawImage(img,0,560,330,250,-165*s,-130*s,330*s,250*s);g.restore()};H1(300,880,.9,1.2);H1(1000,900,.9,1.9);if(da)H1(1500+20*Math.sin(k),420,1,Math.PI/2)};
+   const out=[];for(let n=0;n<5;n++){const t0=performance.now();while(performance.now()-t0<2600){mal(false);p.frame(c,W,H,performance.now());await slp(.033)}hit=[];const t1=performance.now();let ok='NIE';while(performance.now()-t1<4000&&ok==='NIE'){mal(true,(performance.now()-t1)/200);p.frame(c,W,H,performance.now());await slp(.033);if(hit.some(q=>Math.hypot(q[0]-1500,q[1]-420)<200))ok=Math.round(performance.now()-t1);hit=hit.slice(-4)}out.push([ok,p.slots.map(s=>s.size>0&&s.misses<5)])}ws.forEach(w=>w.terminate());return out})()`)));
+};

@@ -1,0 +1,12 @@
+# Persönliches: was Iris über dich gelernt hat und deine Shortcuts
+Gemerkt.md
+Shortcuts.md
+.iris/
+wischen-*.json
+
+# Alte Demo mit eigenem Browserprofil
+Demo/
+
+node_modules/
+*.exe
+*.log

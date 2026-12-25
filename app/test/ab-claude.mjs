@@ -1,0 +1,5 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+export default async ({ w, js, sag }) => {
+  const { handeln, ui } = globalThis.__iris, L = process.env.IRIS_LOG; const send = ui.send; let raus = []; ui.send = (t, o) => { if (['sag', 'fehler', 'hinweis', 'testurl', 'testapp', 'kreis'].includes(t)) raus.push(t + ' ' + (o.text ?? o.u ?? o.n)); send(t, o); }; ui.frage = async (t) => { raus.push('FRAGT: ' + t); return true; }; handeln.log = (s) => raus.push(s); await w(9);
+  for (const s of (process.env.SAETZE).split('|')) { writeFileSync(L, ''); raus = []; const t = Date.now(); await handeln.satz(s, {}); sag(`„${s}“ ${Date.now() - t} ms`); for (const r of raus) console.log('      ' + r); const z = readFileSync(L, 'utf8').trim().split('\n').filter(Boolean).map((x) => JSON.parse(x)).filter((m) => !['liste', 'elemente', 'foto', 'was', 'neu', 'magnet'].includes(m.t)); console.log('      Windows: ' + z.map((m) => [m.t, m.k ?? m.text ?? m.tu ?? '', m.x !== undefined ? m.x + '/' + m.y : ''].filter(Boolean).join(' ')).join(' | ')); }
+};

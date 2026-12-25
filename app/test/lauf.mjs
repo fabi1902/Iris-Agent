@@ -1,0 +1,4 @@
+// Startet IRIS unsichtbar mit künstlicher Kamera, künstlichem Mikrofon und Helfer-Attrappe.
+import { writeFileSync } from 'node:fs'; import { app } from 'electron'; const T = JSON.parse(process.env.IRIS_TEST), w = (s) => new Promise((r) => setTimeout(r, s * 1000)), { ui, einst } = globalThis.__iris, js = (c) => globalThis.__iris.win.webContents.executeJavaScript(c, true), bild = async (n) => writeFileSync(T.aus + '/' + n + '.png', (await globalThis.__iris.win.webContents.capturePage()).toPNG());
+const t0 = Date.now(), sag = (...a) => console.log(((Date.now() - t0) / 1000).toFixed(1), ...a); setTimeout(() => { console.log('ZEIT UM'); app.exit(2); }, (T.sek ?? 70) * 1000);
+try { await (await import(T.ablauf)).default({ w, js, bild, sag, ui, einst }); app.exit(0); } catch (e) { console.log('FEHLER', e.stack); app.exit(1); }

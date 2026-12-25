@@ -1,0 +1,3 @@
+// Aufnahme zum Vormachen mit künstlicher Kamera (start.mjs vormachen "" <mjpeg mit Händen>).
+import { readdirSync, readFileSync } from 'node:fs'; import { join } from 'node:path';
+export default async ({ w, js, sag }) => { const T = JSON.parse(process.env.IRIS_TEST); for (let i = 0; i < 30 && !(await js('!!window.__ui?.cam && !!__ui.g')); i++) await w(.5); await js('__ui.vormachen();0'); await w(42); const d = readdirSync(T.daten).filter((x) => x.startsWith('wischen')), s = d[0] ? readFileSync(join(T.daten, d[0]), 'utf8') : '[]', A = JSON.parse(s); sag('Aufnahme', A.map((x) => x[0] + ' ' + x[1].length).join(', '), Math.round(s.length / 1000) + ' kB', '| erste', JSON.stringify(A[0]?.[1][0]?.slice(0, 5)), A[0]?.[1][0]?.[5].length, 'Punktwerte'); };

@@ -1,0 +1,45 @@
+IRIS: Windows mit Händen und Stimme bedienen
+
+Einmalig:  Doppelklick auf "install.cmd" (nur auf einem neuen Computer nötig)
+Starten:   Doppelklick auf "Iris starten"
+Tutorial:  Zentrale öffnen, Seite "Tutorial": sieben kurze Übungen für Hände und Stimme
+Menü:      Mit Maus oder Hand oben an das Auge gehen: Pause, Zentrale, Hände, Claude, Stimme, Modell, Beenden
+Stimme:    Antworten werden immer oben eingeblendet. Vorlesen an oder aus: Menü, "Iris, sprich mit mir", "Iris, sei still"
+Modell:    Sonnet oder Haiku. Menü, oder "Iris, nimm Haiku", "Iris, nimm Sonnet"
+Hände:     Kamera und Gesten aus, Stimme bleibt an. Menü, oder "Iris, Hände aus", "Iris, Hände an"
+Pause:     auch mit Strg+Alt+I (Kamera und Mikrofon gehen aus)
+Beenden:   auch mit "Iris, schalt dich aus"
+
+Zeigefinger           Maus. Finger krümmen oder Daumen und Zeigefinger zusammen = Klick, halten = Ziehen
+Zwei Finger           Scrollen. Schnell ziehen = läuft von allein weiter, Zeigefinger zeigen = anhalten
+Zwei Finger halten    Ein kleines Stück bewegen und halten = scrollt langsam von allein, auch seitlich. Zurück = anhalten
+Orange umrandet       Hier landet der Klick, auch wenn du knapp daneben zeigst
+Zwei Finger wischen   nach rechts = zurück, nach links = vor
+Handrücken wischen    Handrücken zur Kamera, kurz ruhig, dann wischen: im Browser nächster/voriger Tab, sonst nächstes/voriges Programm
+Beide Hände offen     schnell zusammen = Desktop, schnell auseinander = alle Fenster zur Auswahl
+Offene Hand           Fenster wählen. Faust = greifen, öffnen = loslassen, mit Schwung = werfen
+Zweite Faust dazu     Fenster größer oder kleiner ziehen
+
+"Iris, öffne Spotify"  "Iris, mach das groß"  "Iris, suche nach Pizza Rezept"  "Iris, Diktat"  "Stopp"
+
+Schreiben mit der Stimme: Mit der Hand in ein Textfeld klicken und einfach sprechen.
+"Senden" schickt ab, "Lösch das" nimmt den letzten Satz zurück, "Fertig" beendet.
+In Adresszeile und Suche wird direkt gesucht.
+"Iris, hol YouTube nach vorne" findet auch Browser-Tabs im Hintergrund.
+"Iris, klick auf Speichern" drückt einen Knopf nach Namen.
+
+"Iris, bleib wach"  hört dauerhaft zu, ganz ohne "Iris" davor. Das Auge hat dann einen orangen Ring.
+"Das reicht"        beendet es. Pause beendet es auch.
+
+Iris lernt dazu: Sie merkt sich Korrekturen und Vorlieben in der Datei "Gemerkt.md" in diesem Ordner.
+"Iris, merk dir, dass ..."  "Iris, vergiss das"  "Iris, was hast du dir gemerkt?"
+
+Eigene Shortcuts: "Iris, öffne die Zentrale". Name und Auftrag eintragen, dann reicht "Iris, <Name>".
+Sie liegen in "Shortcuts.md" in diesem Ordner.
+"Abbrechen" verwirft jede Spracheingabe sofort.
+
+Du kannst die Datei auch selbst ändern.
+
+Kamera: Eine angesteckte Webcam hat Vorrang, sonst nimmt Iris die eingebaute. Beim An- und Abstecken wechselt sie von selbst.
+
+Laufzeit, Sprachmodell und Protokoll liegen im Benutzerordner unter .iris
