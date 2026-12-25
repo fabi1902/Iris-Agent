@@ -31,14 +31,14 @@ Voice agents are good at *what* and bad at *where*. "Make that bigger" means not
 
 <table>
   <tr>
-    <td width="33%"><img src="app/ui/bilder/klicken.svg" alt="A finger points at a button and bends to click"><br><b>Point and click</b><br>Your index finger is the mouse. Bend it to click.</td>
-    <td width="33%"><img src="app/ui/bilder/scrollen.svg" alt="Two fingers pull a page upwards"><br><b>Scroll</b><br>Two fingers, with momentum. Hold them slightly off centre to scroll hands-free.</td>
-    <td width="33%"><img src="app/ui/bilder/ziehen.svg" alt="A bent finger drags a block into a frame"><br><b>Drag</b><br>Keep the finger bent and move. Selects text, moves files.</td>
+    <td width="33%" valign="top"><img src="app/ui/bilder/klicken.svg" alt="A finger points at a button and bends to click"><br><b>Point and click</b><br>Your index finger is the mouse. Bend it to click.</td>
+    <td width="33%" valign="top"><img src="app/ui/bilder/scrollen.svg" alt="Two fingers pull a page upwards"><br><b>Scroll</b><br>Two fingers, with momentum. Move them a little and hold to keep scrolling slowly.</td>
+    <td width="33%" valign="top"><img src="app/ui/bilder/ziehen.svg" alt="A bent finger drags a block into a frame"><br><b>Drag</b><br>Keep the finger bent and move. Selects text, moves files.</td>
   </tr>
   <tr>
-    <td><img src="app/ui/bilder/greifen.svg" alt="An open hand closes to a fist and moves a window"><br><b>Grab windows</b><br>Open hand, then a fist. Throw a window to the side to snap it.</td>
-    <td><img src="app/ui/bilder/wechseln.svg" alt="The back of a hand swipes to the next window"><br><b>Switch</b><br>Swipe with the back of your hand: next tab in a browser, next program elsewhere.</td>
-    <td><img src="app/ui/bilder/uebersicht.svg" alt="Two hands move apart and all windows appear"><br><b>See everything</b><br>Both hands apart shows all windows. Both together clears the desktop.</td>
+    <td valign="top"><img src="app/ui/bilder/greifen.svg" alt="An open hand closes to a fist and moves a window"><br><b>Grab windows</b><br>Open hand, then a fist. Throw a window to the side to snap it.</td>
+    <td valign="top"><img src="app/ui/bilder/wechseln.svg" alt="The back of a hand swipes to the next window"><br><b>Switch</b><br>Swipe with the back of your hand: next tab in a browser, next program elsewhere.</td>
+    <td valign="top"><img src="app/ui/bilder/uebersicht.svg" alt="Two hands move apart and all windows appear"><br><b>See everything</b><br>Both hands apart shows all windows. Both together clears the desktop.</td>
   </tr>
 </table>
 
